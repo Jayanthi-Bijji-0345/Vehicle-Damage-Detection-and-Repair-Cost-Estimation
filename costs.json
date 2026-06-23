@@ -1,0 +1,19 @@
+{
+  "Bodypanel-Dent": 2500,
+  "Front-Windscreen-Damage": 8000,
+  "Headlight-Damage": 4500,
+  "Rear-windscreen-Damage": 7000,
+  "RunningBoard-Dent": 3000,
+  "Sidemirror-Damage": 2500,
+  "Signlight-Damage": 3500,
+  "Taillight-Damage": 4000,
+  "bonnet-dent": 5000,
+  "boot-dent": 3500,
+  "doorouter-dent": 4000,
+  "fender-dent": 3500,
+  "front-bumper-dent": 6000,
+  "pillar-dent": 4500,
+  "quaterpanel-dent": 4000,
+  "rear-bumper-dent": 5500,
+  "roof-dent": 7000
+}

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damage Detection - Vehicle Damage System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">🚗 DamageDetect AI</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="detect.html" class="active">Detect</a></li>
+
+                <li><button class="btn btn-secondary" id="loginBtn" onclick="showModal('loginModal')" style="display: none;">Login</button></li>
+                <li><button class="btn btn-primary" id="logoutBtn" onclick="logout()">Logout</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Detection Section -->
+    <section class="py-20">
+        <div class="container">
+            <h1 class="text-center mb-12" data-aos="fade-up">Vehicle Damage Detection</h1>
+            
+            <!-- Upload Area -->
+            <div class="upload-area card" onclick="document.getElementById('fileInput').click()">
+                <i class="fas fa-cloud-upload-alt" style="font-size: 4rem; color: #00d4ff; margin-bottom: 1rem;"></i>
+                <h3>Drop your vehicle image here or click to browse</h3>
+                <p>Supports JPG, PNG (Max 10MB)</p>
+                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+            </div>
+
+            <!-- Preview -->
+            <div id="previewSection" style="display: none;" class="mt-8">
+                <img id="preview" class="image-preview mx-auto block" alt="Preview">
+                <button class="btn btn-secondary mt-4" onclick="clearPreview()">Change Image</button>
+            </div>
+
+            <!-- Analyze Button -->
+            <div id="analyzeBtnContainer" style="display: none; text-align: center; margin: 2rem 0;">
+                <button class="btn btn-primary" onclick="analyzeImage()">
+                    <i class="fas fa-magic"></i> Analyze Damage
+                </button>
+            </div>
+
+            <!-- Loader -->
+            <div id="loader" class="loader" style="display: none;"></div>
+
+            <!-- Results -->
+            <div id="results" style="display: none;">
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Detected Image -->
+                    <div>
+                        <h3 class="mb-4 flex items-center"><i class="fas fa-image mr-2 text-blue-400"></i>Detection Result</h3>
+                        <img id="outputImage" class="image-preview" alt="Detected damages">
+                    </div>
+                    
+                    <!-- Individual Detections -->
+                    <div>
+                        <h3 class="mb-4 flex items-center"><i class="fas fa-list mr-2 text-green-400"></i>Damage Details</h3>
+                        <div id="detectionsList"></div>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="total-cost card text-center">
+                    <h2 id="totalCost" class="mb-2">₹0</h2>
+                    <p id="overallSeverity" class="opacity-90">Analyzing...</p>
+                </div>
+
+                <!-- Actions -->
+                <div class="text-center mt-8">
+                    
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal (fallback) -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login Required</h2>
+            <p>Please login to access detection features.</p>
+            <button class="btn btn-primary" onclick="showModal('registerModal'); closeModal('loginModal');" style="width: 48%; margin-right: 4%;">Register</button>
+            <button class="btn btn-secondary" onclick="closeModal('loginModal')" style="width: 48%;">Close</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // File Handling
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            if (e.target.files[0]) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('preview').src = e.target.result;
+                document.getElementById('previewSection').style.display = 'block';
+                document.getElementById('analyzeBtnContainer').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearPreview() {
+            document.getElementById('fileInput').value = '';
+            document.getElementById('previewSection').style.display = 'none';
+            document.getElementById('analyzeBtnContainer').style.display = 'none';
+            document.getElementById('results').style.display = 'none';
+        }
+
+        // Analyze Image
+        async function analyzeImage() {
+            const fileInput = document.getElementById('fileInput');
+            if (!fileInput.files[0]) return;
+
+            checkAuth(); // Ensure logged in
+            if (!document.body.classList.contains('authenticated')) {
+                showModal('loginModal');
+                return;
+            }
+
+            const data = await predictImage(fileInput.files[0]);
+            if (data) {
+                displayResults(data);
+            }
+        }
+
+        function displayResults(data) {
+            // Output image
+            document.getElementById('outputImage').src = 'data:image/jpeg;base64,' + data.image;
+
+            // Detections
+            let detectionsHtml = '';
+            data.detections.forEach(d => {
+                const severityClass = `severity-${d.severity}`;
+                detectionsHtml += `
+                    <div class="detection-card ${severityClass}">
+                        <h4>${d.damage_type}</h4>
+                        <p><strong>Severity:</strong> ${d.severity.toUpperCase()}</p>
+                        <p><strong>Confidence:</strong> ${(d.confidence * 100).toFixed(1)}%</p>
+                        <p><strong>Area:</strong> ${d.area_percent?.toFixed(1) || 'N/A'}%</p>
+                        <p class="font-bold text-lg">₹${d.estimated_cost.toLocaleString()}</p>
+                    </div>
+                `;
+            });
+            document.getElementById('detectionsList').innerHTML = detectionsHtml;
+
+            // Summary
+            document.getElementById('totalCost').textContent = `₹${data.total_estimated_cost.toLocaleString()}`;
+            document.getElementById('overallSeverity').textContent = `Overall Severity: ${data.overall_severity.toUpperCase()}`;
+
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+

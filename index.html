@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Damage Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">🚗 DamageDetect AI</div>
+            <ul class="nav-links">
+                <li><a href="index.html" id="homeLink">Home</a></li>
+                <li><a href="detect.html" id="detectLink" style="display: none;">Detect</a></li>
+
+                <li><button class="btn btn-secondary" id="loginBtn" onclick="showModal('loginModal')">Login</button></li>
+                <li><button class="btn btn-primary" id="logoutBtn" onclick="logout()" style="display: none;">Logout</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container" data-aos="fade-up">
+            <h1>AI-Powered Vehicle Damage Assessment</h1>
+            <p>Instant detection of vehicle damages with repair cost estimation for faster insurance claims</p>
+            <div>
+                <a href="#dashboard" class="btn btn-primary" onclick="showModal('loginModal')">Get Started</a>
+                <a href="#features" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard (Post Login) -->
+    <section id="dashboard" class="glass py-20">
+        <div class="container">
+            <h2 class="text-center mb-12" data-aos="fade-up">Welcome to Your Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fas fa-camera" style="font-size: 3rem; color: #00d4ff; margin-bottom: 1rem;"></i>
+                    <h3>Damage Detection</h3>
+                    <p>Upload vehicle image for instant AI analysis</p>
+                    <a href="detect.html" class="btn btn-primary">Start Detection</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-20" style="background: rgba(0,0,0,0.2);">
+        <div class="container">
+            <h2 class="text-center mb-12" data-aos="fade-up">Why Choose DamageDetect?</h2>
+            <div class="dashboard-grid">
+                <div class="card" data-aos="fade-up" data-aos-delay="100">
+                    <h3><i class="fas fa-bolt" style="color: #00d4ff;"></i> Real-time Analysis</h3>
+                    <p>Detect damages in seconds with 95%+ accuracy</p>
+                </div>
+                <div class="card" data-aos="fade-up" data-aos-delay="200">
+                    <h3><i class="fas fa-file-invoice-dollar" style="color: #7b68ee;"></i> Cost Estimation</h3>
+                    <p>Accurate repair cost calculation for insurance</p>
+                </div>
+                <!-- Report Generation removed -->
+                <div class="card" data-aos="fade-up" data-aos-delay="400">
+                    <h3><i class="fas fa-chart-line" style="color: #ffa502;"></i> Analytics</h3>
+                    <p>Track damage patterns and repair trends</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" placeholder="user@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">Don't have account? <a href="#" onclick="showModal('registerModal'); closeModal('loginModal');">Register</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create Account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" placeholder="user@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Register</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">Already have account? <a href="#" onclick="showModal('loginModal'); closeModal('registerModal');">Login</a></p>
+        </div>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="loader" style="display: none;"></div>
+
+    <script src="app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+</html>
+
