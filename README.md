@@ -145,7 +145,8 @@ Each damage type has a predefined base cost (INR). Severity multipliers are appl
 Example: A medium-severity bumper dent → ₹4,000 × 1.5 = ₹6,000 base estimate.
  
 ---
- 
+
+ <img src="WhatsApp Image 2026-04-17 at 12.4" width="800">
 
  
 ## 🔬 Testing
