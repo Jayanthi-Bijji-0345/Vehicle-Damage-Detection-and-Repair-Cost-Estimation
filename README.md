@@ -153,6 +153,10 @@ Example: A medium-severity bumper dent → ₹4,000 × 1.5 = ₹6,000 base estim
  <img src="WhatsApp Image 2026-04-17 at 12.48.56 PM.jpeg" width="800">
  
 > Detection result — annotated image with damage labels, severity, and repair cost
+
+<img src="WhatsApp Image 2026-04-17 at 12.50.24 PM.jpeg" width="800">
+<img src="WhatsApp Image 2026-04-17 at 12.50.44 PM.jpeg" width="800">
+
  
 ---
 
